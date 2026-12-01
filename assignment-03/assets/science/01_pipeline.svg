@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="895" viewBox="0 0 1060 895" role="img" aria-labelledby="title desc">
+<title id="title">End-to-end research pipeline</title><desc id="desc">The locked paired dataset feeds parallel frozen ResNet18 and DistilBERT encoders. Aligned cached feature pairs feed five independent head configurations trained on train, selected on dev, then evaluated on held-out test. Scientific analyses follow evaluation.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#111"/></marker></defs>
+<style>text{font-family:"Times New Roman",Times,"Liberation Serif",serif;fill:#111}.node{fill:#fff;stroke:#111;stroke-width:1.5}.frozen{fill:#f6f6f6;stroke-dasharray:5 4}.edge{fill:none;stroke:#111;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}.control{stroke-dasharray:5 4}.label{font-size:19px}.note{font-size:18px;fill:#333}</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<g id="audit"><rect class="node" x="300" y="35" width="460" height="90" rx="2"/>
+<text x="530.0" y="59.63" text-anchor="middle" font-size="21" font-weight="bold">
+<tspan x="530.0" dy="0">Audit and lock paired records</tspan>
+</text>
+<text x="530.0" y="86.93" text-anchor="middle" font-size="21">
+<tspan x="530.0" dy="0">7,938 retained image–text pairs</tspan>
+<tspan x="530.0" dy="27.3">6,001 train / 986 dev / 951 test</tspan>
+</text>
+</g>
+<path class="edge" d="M 530 125 L 530 155 L 240 155 L 240 195"/>
+<path class="edge" d="M 530 125 L 530 155 L 820 155 L 820 195"/>
+<circle cx="530" cy="155" r="3.5" fill="#111"/>
+<g id="image_encoder"><rect class="node frozen" x="55" y="195" width="370" height="115" rx="2"/>
+<text x="240.0" y="218.48000000000002" text-anchor="middle" font-size="21" font-weight="bold">
+<tspan x="240.0" dy="0">Frozen image branch</tspan>
+</text>
+<text x="240.0" y="245.78000000000003" text-anchor="middle" font-size="21">
+<tspan x="240.0" dy="0">RGB + ImageNet preprocessing</tspan>
+<tspan x="240.0" dy="27.3">ResNet-18 → average pool</tspan>
+<tspan x="240.0" dy="27.3">512-dimensional features</tspan>
+</text>
+</g>
+<g id="text_encoder"><rect class="node frozen" x="635" y="195" width="370" height="115" rx="2"/>
+<text x="820.0" y="218.48000000000002" text-anchor="middle" font-size="21" font-weight="bold">
+<tspan x="820.0" dy="0">Frozen text branch</tspan>
+</text>
+<text x="820.0" y="245.78000000000003" text-anchor="middle" font-size="21">
+<tspan x="820.0" dy="0">Normalize + tokenize (128 max)</tspan>
+<tspan x="820.0" dy="27.3">DistilBERT → masked mean</tspan>
+<tspan x="820.0" dy="27.3">768-dimensional features</tspan>
+</text>
+</g>
+<g id="cache"><rect class="node" x="300" y="380" width="460" height="85" rx="2"/>
+<text x="530.0" y="402.13" text-anchor="middle" font-size="21" font-weight="bold">
+<tspan x="530.0" dy="0">Aligned feature cache</tspan>
+</text>
+<text x="530.0" y="429.43" text-anchor="middle" font-size="21">
+<tspan x="530.0" dy="0">Paired by locked row and group IDs</tspan>
+<tspan x="530.0" dy="27.3">Train / dev / test kept separate</tspan>
+</text>
+</g>
+<path class="edge" d="M 240 310 L 240 422.5 L 300 422.5"/>
+<path class="edge" d="M 820 310 L 820 422.5 L 760 422.5"/>
+<g id="train"><rect class="node" x="35" y="540" width="290" height="115" rx="2"/>
+<text x="180.0" y="565.1" text-anchor="middle" font-size="20" font-weight="bold">
+<tspan x="180.0" dy="0">Train five head variants</tspan>
+</text>
+<text x="180.0" y="591.1" text-anchor="middle" font-size="20">
+<tspan x="180.0" dy="0">Image · text · concat</tspan>
+<tspan x="180.0" dy="26.0">Learned gate · fixed gate</tspan>
+<tspan x="180.0" dy="26.0">6,001 pairs · seeds 42/43/44</tspan>
+</text>
+</g>
+<g id="select"><rect class="node" x="385" y="540" width="290" height="115" rx="2"/>
+<text x="530.0" y="565.1" text-anchor="middle" font-size="20" font-weight="bold">
+<tspan x="530.0" dy="0">Select checkpoint on dev</tspan>
+</text>
+<text x="530.0" y="591.1" text-anchor="middle" font-size="20">
+<tspan x="530.0" dy="0">986 pairs · macro-F1</tspan>
+<tspan x="530.0" dy="26.0">Dev loss breaks macro-F1 ties</tspan>
+<tspan x="530.0" dy="26.0">Up to 30 epochs · patience 5</tspan>
+</text>
+</g>
+<g id="test"><rect class="node" x="735" y="540" width="290" height="115" rx="2"/>
+<text x="880.0" y="565.1" text-anchor="middle" font-size="20" font-weight="bold">
+<tspan x="880.0" dy="0">Finalize held-out test</tspan>
+</text>
+<text x="880.0" y="591.1" text-anchor="middle" font-size="20">
+<tspan x="880.0" dy="0">951 fixed test pairs</tspan>
+<tspan x="880.0" dy="26.0">5 heads × 3 seeds = 15 runs</tspan>
+<tspan x="880.0" dy="26.0">Test follows dev selection</tspan>
+</text>
+</g>
+<path class="edge" d="M 530 465 L 530 495 L 180 495 L 180 540"/>
+<path class="edge" d="M 325 597.5 L 385 597.5"/>
+<path class="edge" d="M 675 597.5 L 735 597.5"/>
+<g id="analysis"><rect class="node" x="300" y="730" width="460" height="110" rx="2"/>
+<text x="530.0" y="764.63" text-anchor="middle" font-size="21" font-weight="bold">
+<tspan x="530.0" dy="0">Scientific analysis</tspan>
+</text>
+<text x="530.0" y="791.93" text-anchor="middle" font-size="21">
+<tspan x="530.0" dy="0">Metrics · confidence intervals · errors</tspan>
+<tspan x="530.0" dy="27.3">Gate behavior · model size · measured cost</tspan>
+</text>
+</g>
+<path class="edge" d="M 880 655 L 880 695 L 530 695 L 530 730"/>
+<text x="530" y="879" text-anchor="middle" font-size="18" class="note">
+<tspan x="530" dy="0">Encoders are reused across variants; each head learns its own projection and classifier parameters.</tspan>
+</text>
+</svg>

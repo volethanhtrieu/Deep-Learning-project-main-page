@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="865" viewBox="0 0 1060 865" role="img" aria-labelledby="title desc">
+<title id="title">Fixed scalar-gate fusion ablation</title><desc id="desc">Parallel encoders and projections feed a fixed half-weight sum; there is no learned gate or 256-to-1 gate layer. The complete classification path follows the fused vector.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#111"/></marker></defs>
+<style>text{font-family:"Times New Roman",Times,"Liberation Serif",serif;fill:#111}.node{fill:#fff;stroke:#111;stroke-width:1.5}.frozen{fill:#f6f6f6;stroke-dasharray:5 4}.edge{fill:none;stroke:#111;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}.control{stroke-dasharray:5 4}.label{font-size:19px}.note{font-size:18px;fill:#333}</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="240" y="28" text-anchor="middle" font-size="21" font-weight="bold">
+<tspan x="240" dy="0">Image branch</tspan>
+</text>
+<text x="820" y="28" text-anchor="middle" font-size="21" font-weight="bold">
+<tspan x="820" dy="0">Text branch</tspan>
+</text>
+<g id="image_input"><rect class="node" x="60" y="50" width="360" height="90" rx="2"/>
+<text x="240.0" y="75.6" text-anchor="middle" font-size="20" font-weight="bold">
+<tspan x="240.0" dy="0">RGB image</tspan>
+</text>
+<text x="240.0" y="101.6" text-anchor="middle" font-size="20">
+<tspan x="240.0" dy="0">Resize 256 → center crop 224</tspan>
+<tspan x="240.0" dy="26.0">ImageNet normalization</tspan>
+</text>
+</g>
+<g id="text_input"><rect class="node" x="640" y="50" width="360" height="90" rx="2"/>
+<text x="820.0" y="75.6" text-anchor="middle" font-size="20" font-weight="bold">
+<tspan x="820.0" dy="0">Normalized tweet</tspan>
+</text>
+<text x="820.0" y="101.6" text-anchor="middle" font-size="20">
+<tspan x="820.0" dy="0">Tokenize, pad + attention mask</tspan>
+<tspan x="820.0" dy="26.0">128-token limit</tspan>
+</text>
+</g>
+<g id="image_encoder"><rect class="node frozen" x="60" y="180" width="360" height="100" rx="2"/>
+<text x="240.0" y="210.6" text-anchor="middle" font-size="20" font-weight="bold">
+<tspan x="240.0" dy="0">Frozen ResNet-18</tspan>
+</text>
+<text x="240.0" y="236.6" text-anchor="middle" font-size="20">
+<tspan x="240.0" dy="0">IMAGENET1K_V1 · avg pool</tspan>
+<tspan x="240.0" dy="26.0">xᵢ ∈ ℝ⁵¹²</tspan>
+</text>
+</g>
+<g id="text_encoder"><rect class="node frozen" x="640" y="180" width="360" height="100" rx="2"/>
+<text x="820.0" y="210.6" text-anchor="middle" font-size="20" font-weight="bold">
+<tspan x="820.0" dy="0">Frozen DistilBERT</tspan>
+</text>
+<text x="820.0" y="236.6" text-anchor="middle" font-size="20">
+<tspan x="820.0" dy="0">Attention-mask-weighted mean</tspan>
+<tspan x="820.0" dy="26.0">xₜ ∈ ℝ⁷⁶⁸</tspan>
+</text>
+</g>
+<path class="edge" d="M 240 140 L 240 180"/>
+<path class="edge" d="M 820 140 L 820 180"/>
+<g id="image_projection"><rect class="node" x="60" y="320" width="360" height="85" rx="2"/>
+<text x="240.0" y="343.1" text-anchor="middle" font-size="20" font-weight="bold">
+<tspan x="240.0" dy="0">Image projection</tspan>
+</text>
+<text x="240.0" y="369.1" text-anchor="middle" font-size="20">
+<tspan x="240.0" dy="0">Linear (512 → 128) → ReLU</tspan>
+<tspan x="240.0" dy="26.0">a ∈ ℝ¹²⁸</tspan>
+</text>
+</g>
+<g id="text_projection"><rect class="node" x="640" y="320" width="360" height="85" rx="2"/>
+<text x="820.0" y="343.1" text-anchor="middle" font-size="20" font-weight="bold">
+<tspan x="820.0" dy="0">Text projection</tspan>
+</text>
+<text x="820.0" y="369.1" text-anchor="middle" font-size="20">
+<tspan x="820.0" dy="0">Linear (768 → 128) → ReLU</tspan>
+<tspan x="820.0" dy="26.0">b ∈ ℝ¹²⁸</tspan>
+</text>
+</g>
+<path class="edge" d="M 240 280 L 240 320"/>
+<path class="edge" d="M 820 280 L 820 320"/>
+<g id="fixed_weight"><rect class="node" x="410" y="445" width="240" height="60" rx="2"/>
+<text x="530.0" y="482.26" text-anchor="middle" font-size="22" font-weight="bold">
+<tspan x="530.0" dy="0">Constant g = 0.5</tspan>
+</text>
+</g>
+<g id="fusion"><rect class="node" x="300" y="535" width="460" height="80" rx="2"/>
+<text x="530.0" y="567.96" text-anchor="middle" font-size="22" font-weight="bold">
+<tspan x="530.0" dy="0">Fixed mean · z ∈ ℝ¹²⁸</tspan>
+</text>
+<text x="530.0" y="596.5600000000001" text-anchor="middle" font-size="22">
+<tspan x="530.0" dy="0">z = 0.5 · a + 0.5 · b</tspan>
+</text>
+</g>
+<path class="edge" d="M 240 405 L 240 575 L 300 575"/>
+<path class="edge" d="M 820 405 L 820 575 L 760 575"/>
+<path class="edge control" d="M 530 505 L 530 535"/>
+<text x="216" y="495" text-anchor="middle" font-size="21">
+<tspan x="216" dy="0">a</tspan>
+</text>
+<text x="844" y="495" text-anchor="middle" font-size="21">
+<tspan x="844" dy="0">b</tspan>
+</text>
+<text x="710" y="676" text-anchor="start" font-size="20" font-weight="bold">
+<tspan x="710" dy="0">Classification path</tspan>
+</text>
+<g id="cls0"><rect class="node" x="30" y="700" width="140" height="76" rx="2"/>
+<text x="100.0" y="731.6" text-anchor="middle" font-size="20" font-weight="bold">
+<tspan x="100.0" dy="0">Dropout</tspan>
+</text>
+<text x="100.0" y="757.6" text-anchor="middle" font-size="20">
+<tspan x="100.0" dy="0">p = 0.2</tspan>
+</text>
+</g>
+<g id="cls1"><rect class="node" x="200" y="700" width="140" height="76" rx="2"/>
+<text x="270.0" y="731.6" text-anchor="middle" font-size="20" font-weight="bold">
+<tspan x="270.0" dy="0">Linear</tspan>
+</text>
+<text x="270.0" y="757.6" text-anchor="middle" font-size="20">
+<tspan x="270.0" dy="0">128 → 128</tspan>
+</text>
+</g>
+<path class="edge" d="M 170 738 L 200 738"/>
+<g id="cls2"><rect class="node" x="370" y="700" width="140" height="76" rx="2"/>
+<text x="440.0" y="744.6" text-anchor="middle" font-size="20" font-weight="bold">
+<tspan x="440.0" dy="0">ReLU</tspan>
+</text>
+</g>
+<path class="edge" d="M 340 738 L 370 738"/>
+<g id="cls3"><rect class="node" x="540" y="700" width="140" height="76" rx="2"/>
+<text x="610.0" y="731.6" text-anchor="middle" font-size="20" font-weight="bold">
+<tspan x="610.0" dy="0">Dropout</tspan>
+</text>
+<text x="610.0" y="757.6" text-anchor="middle" font-size="20">
+<tspan x="610.0" dy="0">p = 0.2</tspan>
+</text>
+</g>
+<path class="edge" d="M 510 738 L 540 738"/>
+<g id="cls4"><rect class="node" x="710" y="700" width="140" height="76" rx="2"/>
+<text x="780.0" y="731.6" text-anchor="middle" font-size="20" font-weight="bold">
+<tspan x="780.0" dy="0">Linear</tspan>
+</text>
+<text x="780.0" y="757.6" text-anchor="middle" font-size="20">
+<tspan x="780.0" dy="0">128 → 5</tspan>
+</text>
+</g>
+<path class="edge" d="M 680 738 L 710 738"/>
+<g id="cls5"><rect class="node" x="880" y="700" width="140" height="76" rx="2"/>
+<text x="950.0" y="731.6" text-anchor="middle" font-size="20" font-weight="bold">
+<tspan x="950.0" dy="0">Output</tspan>
+</text>
+<text x="950.0" y="757.6" text-anchor="middle" font-size="20">
+<tspan x="950.0" dy="0">5 logits</tspan>
+</text>
+</g>
+<path class="edge" d="M 850 738 L 880 738"/>
+<path class="edge" d="M 530 615 L 530 644 L 100 644 L 100 700"/>
+<text x="530" y="816" text-anchor="middle" font-size="18" class="note">
+<tspan x="530" dy="0">Prediction: argmax of logits. Dropout is inactive during evaluation.</tspan>
+</text>
+<text x="530" y="852" text-anchor="middle" font-size="18" class="note">
+<tspan x="530" dy="0">No learned gate layer. Each configuration learns its own projections and classifier.</tspan>
+</text>
+</svg>

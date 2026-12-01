@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="990" viewBox="0 0 1060 990" role="img" aria-labelledby="title desc">
+<title id="title">Dataset audit and leakage control</title><desc id="desc">Construct transitive components before quarantine. Exclude seven annotation discrepancies and nine placeholders, then remove 125 lower-priority eligible cross-split component rows using test over dev over train. Retain 7938 rows in original splits; no record is reassigned.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#111"/></marker></defs>
+<style>text{font-family:"Times New Roman",Times,"Liberation Serif",serif;fill:#111}.node{fill:#fff;stroke:#111;stroke-width:1.5}.frozen{fill:#f6f6f6;stroke-dasharray:5 4}.edge{fill:none;stroke:#111;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}.control{stroke-dasharray:5 4}.label{font-size:19px}.note{font-size:18px;fill:#333}</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<g id="source"><rect class="node" x="160" y="35" width="650" height="80" rx="2"/>
+<text x="485.0" y="67.96000000000001" text-anchor="middle" font-size="22" font-weight="bold">
+<tspan x="485.0" dy="0">Source pool · 8,079 paired records</tspan>
+</text>
+<text x="485.0" y="96.56" text-anchor="middle" font-size="22">
+<tspan x="485.0" dy="0">Original train 6,126 / dev 998 / test 955</tspan>
+</text>
+</g>
+<g id="components"><rect class="node" x="160" y="170" width="650" height="160" rx="2"/>
+<text x="485.0" y="202.33" text-anchor="middle" font-size="21" font-weight="bold">
+<tspan x="485.0" dy="0">Build transitive components before quarantine</tspan>
+</text>
+<text x="485.0" y="229.63000000000002" text-anchor="middle" font-size="21">
+<tspan x="485.0" dy="0">Tweet ID · identical image bytes · decoded pixels</tspan>
+<tspan x="485.0" dy="27.3">Raw text hash · normalized text hash</tspan>
+<tspan x="485.0" dy="27.3">Plus 81 confirmed duplicate / shared-asset edges</tspan>
+<tspan x="485.0" dy="27.3">Component links persist through exclusions</tspan>
+</text>
+</g>
+<path class="edge" d="M 485 115 L 485 170"/>
+<g id="quarantine"><rect class="node" x="160" y="395" width="650" height="110" rx="2"/>
+<text x="485.0" y="429.63" text-anchor="middle" font-size="21" font-weight="bold">
+<tspan x="485.0" dy="0">Quarantine disputed or placeholder records</tspan>
+</text>
+<text x="485.0" y="456.93" text-anchor="middle" font-size="21">
+<tspan x="485.0" dy="0">7 annotation discrepancies + 9 missing-image placeholders</tspan>
+<tspan x="485.0" dy="27.3">Do not relabel unresolved targets</tspan>
+</text>
+</g>
+<path class="edge" d="M 485 330 L 485 395"/>
+<g id="excluded16"><rect class="node" x="850" y="405" width="180" height="90" rx="2"/>
+<text x="940.0" y="443.28000000000003" text-anchor="middle" font-size="21" font-weight="bold">
+<tspan x="940.0" dy="0">16 excluded</tspan>
+</text>
+<text x="940.0" y="470.58000000000004" text-anchor="middle" font-size="21">
+<tspan x="940.0" dy="0">7 + 9 rows</tspan>
+</text>
+</g>
+<path class="edge" d="M 810 450 L 850 450"/>
+<g id="priority"><rect class="node" x="160" y="585" width="650" height="110" rx="2"/>
+<text x="485.0" y="619.63" text-anchor="middle" font-size="21" font-weight="bold">
+<tspan x="485.0" dy="0">Resolve eligible cross-split components</tspan>
+</text>
+<text x="485.0" y="646.93" text-anchor="middle" font-size="21">
+<tspan x="485.0" dy="0">Keep original test &gt; dev &gt; train membership</tspan>
+<tspan x="485.0" dy="27.3">Exclude 125 lower-priority rows: 114 train + 11 dev</tspan>
+</text>
+</g>
+<path class="edge" d="M 485 505 L 485 585"/>
+<text x="505" y="550" text-anchor="start" font-size="19">
+<tspan x="505" dy="0">8,063 eligible rows</tspan>
+</text>
+<g id="excluded125"><rect class="node" x="850" y="595" width="180" height="90" rx="2"/>
+<text x="940.0" y="633.28" text-anchor="middle" font-size="21" font-weight="bold">
+<tspan x="940.0" dy="0">125 excluded</tspan>
+</text>
+<text x="940.0" y="660.5799999999999" text-anchor="middle" font-size="21">
+<tspan x="940.0" dy="0">Lower priority</tspan>
+</text>
+</g>
+<path class="edge" d="M 810 640 L 850 640"/>
+<g id="locked"><rect class="node" x="160" y="775" width="650" height="120" rx="2"/>
+<text x="485.0" y="800.9799999999999" text-anchor="middle" font-size="21" font-weight="bold">
+<tspan x="485.0" dy="0">Lock retained row IDs and hashes</tspan>
+</text>
+<text x="485.0" y="828.2799999999999" text-anchor="middle" font-size="21">
+<tspan x="485.0" dy="0">7,938 pairs = 6,001 train + 986 dev + 951 test</tspan>
+<tspan x="485.0" dy="27.3">No retained row changes split · no primary split seed</tspan>
+<tspan x="485.0" dy="27.3">All 141 exclusions remain auditable</tspan>
+</text>
+</g>
+<path class="edge" d="M 485 695 L 485 775"/>
+<text x="505" y="740" text-anchor="start" font-size="19">
+<tspan x="505" dy="0">7,938 retained rows</tspan>
+</text>
+<text x="530" y="945" text-anchor="middle" font-size="18" class="note">
+<tspan x="530" dy="0">Grouping controls known identity overlap; it does not establish universal semantic-duplicate clearance.</tspan>
+<tspan x="530" dy="23.400000000000002">The custom filtered test is not an unseen-disaster evaluation.</tspan>
+</text>
+</svg>

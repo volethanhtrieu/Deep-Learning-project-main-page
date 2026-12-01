@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="355" viewBox="0 0 1060 355" role="img" aria-labelledby="title desc">
+<title id="title">Image-only baseline</title><desc id="desc">Single-modality preprocessing, frozen encoder, trainable Linear projection with ReLU, dropout, and a single Linear128-to5 classifier. No hidden classifier layer is used.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#111"/></marker></defs>
+<style>text{font-family:"Times New Roman",Times,"Liberation Serif",serif;fill:#111}.node{fill:#fff;stroke:#111;stroke-width:1.5}.frozen{fill:#f6f6f6;stroke-dasharray:5 4}.edge{fill:none;stroke:#111;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#arrow)}.control{stroke-dasharray:5 4}.label{font-size:19px}.note{font-size:18px;fill:#333}</style>
+<rect width="100%" height="100%" fill="#fff"/>
+<g id="input"><rect class="node" x="35" y="45" width="270" height="95" rx="2"/>
+<text x="170.0" y="73.1" text-anchor="middle" font-size="20" font-weight="bold">
+<tspan x="170.0" dy="0">RGB image</tspan>
+</text>
+<text x="170.0" y="99.1" text-anchor="middle" font-size="20">
+<tspan x="170.0" dy="0">Resize 256 → center crop 224</tspan>
+<tspan x="170.0" dy="26.0">ImageNet normalization</tspan>
+</text>
+</g>
+<g id="encoder"><rect class="node frozen" x="395" y="45" width="300" height="95" rx="2"/>
+<text x="545.0" y="73.1" text-anchor="middle" font-size="20" font-weight="bold">
+<tspan x="545.0" dy="0">Frozen ResNet-18</tspan>
+</text>
+<text x="545.0" y="99.1" text-anchor="middle" font-size="20">
+<tspan x="545.0" dy="0">IMAGENET1K_V1 · avg pool</tspan>
+<tspan x="545.0" dy="26.0">xᵢ ∈ ℝ⁵¹²</tspan>
+</text>
+</g>
+<g id="projection"><rect class="node" x="785" y="45" width="240" height="95" rx="2"/>
+<text x="905.0" y="73.1" text-anchor="middle" font-size="20" font-weight="bold">
+<tspan x="905.0" dy="0">Projection + ReLU</tspan>
+</text>
+<text x="905.0" y="99.1" text-anchor="middle" font-size="20">
+<tspan x="905.0" dy="0">Linear (512 → 128)</tspan>
+<tspan x="905.0" dy="26.0">a ∈ ℝ¹²⁸</tspan>
+</text>
+</g>
+<path class="edge" d="M 305 92.5 L 395 92.5"/>
+<path class="edge" d="M 695 92.5 L 785 92.5"/>
+<g id="dropout"><rect class="node" x="785" y="220" width="240" height="72" rx="2"/>
+<text x="905.0" y="249.6" text-anchor="middle" font-size="20" font-weight="bold">
+<tspan x="905.0" dy="0">Dropout</tspan>
+</text>
+<text x="905.0" y="275.6" text-anchor="middle" font-size="20">
+<tspan x="905.0" dy="0">p = 0.2</tspan>
+</text>
+</g>
+<g id="classifier"><rect class="node" x="395" y="220" width="300" height="72" rx="2"/>
+<text x="545.0" y="249.6" text-anchor="middle" font-size="20" font-weight="bold">
+<tspan x="545.0" dy="0">Linear classifier</tspan>
+</text>
+<text x="545.0" y="275.6" text-anchor="middle" font-size="20">
+<tspan x="545.0" dy="0">128 → 5</tspan>
+</text>
+</g>
+<g id="output"><rect class="node" x="35" y="220" width="270" height="72" rx="2"/>
+<text x="170.0" y="249.6" text-anchor="middle" font-size="20" font-weight="bold">
+<tspan x="170.0" dy="0">Output</tspan>
+</text>
+<text x="170.0" y="275.6" text-anchor="middle" font-size="20">
+<tspan x="170.0" dy="0">5 logits → argmax class</tspan>
+</text>
+</g>
+<path class="edge" d="M 905 140 L 905 220"/>
+<path class="edge" d="M 785 256 L 695 256"/>
+<path class="edge" d="M 395 256 L 305 256"/>
+<text x="530" y="336" text-anchor="middle" font-size="18" class="note">
+<tspan x="530" dy="0">Dashed box: frozen encoder. Projection and single Linear classifier are trained; dropout is off at evaluation.</tspan>
+</text>
+</svg>
