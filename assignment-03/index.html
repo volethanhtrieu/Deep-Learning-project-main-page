@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CO3133 A3 M1 proposal and M2 real development experiments on CrisisMMD by Group Goat. M3 test evaluation and public-review report are published.">
-  <title>Assignment 03 | Group Goat</title>
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="CO3133 A3 M1 proposal and M2 real development experiments on CrisisMMD by Group Goat. M3 test evaluation and public-review report are published." name="description"/>
+<title>Assignment 03 | Group Goat</title>
+<style>
     :root{--navy:#0b2a4a;--blue:#1769aa;--cyan:#16a6b6;--ink:#17324d;--muted:#64748b;--paper:#f7fbff;--white:#fff;--line:rgba(23,105,170,.14);--shadow:0 22px 60px rgba(11,42,74,.11)}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 4%,rgba(22,166,182,.13),transparent 28rem),radial-gradient(circle at 92% 2%,rgba(23,105,170,.12),transparent 26rem),var(--paper)}
     a{color:inherit;text-decoration:none}.shell{width:min(1100px,calc(100% - 40px));margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;padding:24px 0}.brand{display:flex;align-items:center;gap:12px;color:var(--navy);font-weight:800}.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;color:white;background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:0 10px 25px rgba(23,105,170,.25)}.back{padding:10px 15px;border:1px solid var(--line);border-radius:999px;color:var(--blue);background:rgba(255,255,255,.75);font-size:.84rem;font-weight:800}
@@ -16,70 +17,150 @@
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
     .section-card p,.section-card li{line-height:1.65}.section-card p{margin:14px 0 0}.m1-links{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.m1-links a{color:var(--blue);font-weight:750;text-decoration:underline}.m1-table-wrap{overflow-x:auto;margin:16px 0}.m1-table{border-collapse:collapse;width:100%;font-size:.94rem}.m1-table th,.m1-table td{padding:10px;border:1px solid var(--line);text-align:left}.m1-table th{background:rgba(23,105,170,.08)}.m1-figure{margin:20px 0}.m1-figure img{display:block;width:100%;height:auto}.m1-figure figcaption{font-size:.85rem;line-height:1.6;margin-top:10px;color:var(--muted)}.m1-status{line-height:1.65;margin:0 0 30px;padding:16px 0;border-bottom:1px solid var(--line)}code{overflow-wrap:anywhere}pre{overflow-x:auto;padding:14px;background:rgba(23,105,170,.06);border-radius:10px}
-  </style>
+  
+    /* Full-width scientific presentation, matching the A2 visual reference. */
+    .shell{width:min(1160px,calc(100% - 40px))}
+    .sections{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+    .section-card{min-height:0;min-width:0;padding:26px;border-radius:20px;background:rgba(255,255,255,.94);box-shadow:0 10px 30px rgba(11,42,74,.045);scroll-margin-top:146px}
+    .section-card h3{display:flex;align-items:baseline;gap:10px;font-size:clamp(1.25rem,2.5vw,1.55rem);line-height:1.3;letter-spacing:-.035em;font-weight:800;padding:3px 0 15px;border-bottom:1px dashed var(--line)}
+    .section-number{color:var(--blue);font-size:.76em;font-weight:800;letter-spacing:0}
+    .section-card p,.section-card li{color:#536a82;line-height:1.65}
+    .section-card p{margin:12px 0}
+    .section-card h4{margin:24px 0 12px;color:var(--navy);font-size:1.05rem}
+    .section-card p strong{color:var(--navy)}
+    .section-card a:not(.source-link){color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+    .section-nav{position:sticky;top:10px;z-index:20;display:flex;flex-wrap:wrap;gap:5px 6px;padding:10px;margin:0 0 8px;border:1px solid var(--line);border-radius:14px;background:rgba(250,252,255,.97);box-shadow:0 6px 20px rgba(11,42,74,.035);backdrop-filter:blur(12px)}
+    .section-nav a{font-size:.81rem;color:var(--ink);white-space:nowrap;padding:9px 10px;border:1px solid transparent;border-radius:9px;line-height:1.3}
+    .section-nav a:hover,.section-nav a[aria-current="location"]{background:#fff;border-color:#cadff0;color:var(--navy)}
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 0}
+    .kpi{border:1px solid var(--line);border-radius:13px;padding:14px 12px;background:#fdfefe;min-width:0}
+    .kpi span,.kpi strong{display:block;overflow-wrap:anywhere}
+    .kpi span{font-size:.81rem;color:var(--muted);margin-bottom:5px}
+    .kpi strong{font-size:1rem;line-height:1.5;color:var(--navy);font-weight:800}
+    .m1-table-wrap{border:1px solid var(--line);border-radius:12px;overflow-x:auto;margin:16px 0}
+    .m1-table{min-width:520px;border-collapse:collapse}
+    .m1-table caption{text-align:left;padding:12px;font-size:.85rem;color:var(--muted)}
+    .m1-table th,.m1-table td{padding:12px;border:0;border-bottom:1px solid var(--line);vertical-align:top}
+    .m1-table thead th{background:#eff6fb;color:var(--navy)}
+    .m1-table tbody tr:last-child>*{border-bottom:0}
+    .m1-figure{padding:12px;border:1px solid var(--line);border-radius:13px;background:#fff}
+    .m1-figure img{max-width:100%;width:100%;height:auto;object-fit:contain}
+    details{border:1px solid var(--line);border-radius:12px;padding:12px;margin:16px 0}
+    summary{cursor:pointer;font-weight:700;color:var(--navy)}
+    .callout{margin-top:16px;padding:14px 16px;background:#f1f7fb;border-left:3px solid var(--blue);border-radius:4px 10px 10px 4px;line-height:1.65;color:var(--ink)}
+    .model-flow{margin-top:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .model-branch,.model-fusion{padding:16px;background:#f6faff;border:1px solid var(--line);border-radius:12px;text-align:center;display:grid;gap:6px;color:var(--navy)}
+    .model-branch span,.model-branch small,.model-fusion span{font-size:.85rem;color:var(--muted)}
+    .model-fusion{grid-column:1/-1}
+    .metric-chart{margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:14px}
+    .metric-chart h4{margin:0 0 5px}
+    .section-card .small-note{font-size:.82rem;color:var(--muted);margin:5px 0 16px}
+    .bar-row{display:grid;grid-template-columns:minmax(110px,190px) minmax(50px,1fr) 58px;align-items:center;gap:12px;margin:12px 0;font-size:.86rem}
+    .bar-track{height:12px;background:#eef4f9;border-radius:999px;overflow:hidden}
+    .bar-fill{height:100%;background:#1769aa;border-radius:999px}
+    .bar-fill.proposed{background:#16a6b6}
+    .bar-row strong{text-align:right;font-variant-numeric:tabular-nums;color:var(--navy)}
+    .reading-progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:40;pointer-events:none}
+    .reading-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+    .skip-link{position:absolute;left:10px;top:-100px;z-index:50;padding:12px;background:#fff;border:2px solid var(--blue)}
+    .skip-link:focus{top:10px}
+    a:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+    @media(max-width:760px){
+      .shell{width:calc(100% - 28px);max-width:640px}
+      .section-card{padding:18px;scroll-margin-top:100px}
+      .section-nav{top:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:7px}
+      .section-nav a{flex:0 0 auto;padding:8px}
+      .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .bar-row{grid-template-columns:minmax(88px,1fr) minmax(45px,1.2fr) 47px;gap:7px;font-size:.76rem}
+      .content{padding:48px 0}
+    }
+    @media(max-width:360px){.kpi-grid,.model-flow{grid-template-columns:minmax(0,1fr)}}
+</style><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
 </head>
-<body>
-  <div class="shell">
-    <header class="topbar"><a class="brand" href="../"><span class="mark">AI</span><span class="brand-text">HCMUT · GROUP GOAT</span></a><a class="back" href="../">← Main page</a></header>
-    <main>
-      <section class="hero"><div><p class="eyebrow">CO3133 · Deep Learning and Its Applications</p><h1>Assignment <span>03</span></h1><p class="subtitle">Ho Chi Minh City University of Technology — VNU-HCM<br>Faculty of Computer Science and Engineering</p></div><div class="number" aria-hidden="true">03</div></section>
-      <section class="overview" aria-label="Assignment overview">
-        <article class="card"><p class="card-label">Group members</p><div class="member-list">
-          <div class="member"><span class="avatar">HM</span><span><strong>Hoàng Trọng Huy Minh</strong><small>2452743 · A3 contribution: 0%</small></span></div>
-          <div class="member"><span class="avatar">TT</span><span><strong>Võ Lê Thành Triệu</strong><small>2453297 · Team Leader · A3 contribution: 0%</small></span></div>
-          <div class="member"><span class="avatar">NQ</span><span><strong>Nguyễn Huỳnh Nam Quốc</strong><small>2453089 · A3 contribution: 100%</small></span></div>
-        </div></article>
-        <article class="card"><p class="card-label">Instructor</p><p class="instructor">Lê Thành Sách</p><p class="course">Semester 261</p><a class="repo" href="https://github.com/volethanhtrieu/DL_Assignment-03" target="_blank" rel="noopener noreferrer"><span>GitHub repository</span><span>↗</span></a></article>
-      </section>
-      <section class="content"><div class="section-head"><div><p class="eyebrow">Assignment content</p><h2>Project details.</h2></div></div><p class="m1-status"><strong>M1 dataset locked; M2 development completed; M3 evaluation published.</strong> M3 evaluated five model configurations across three seeds on the custom filtered CrisisMMD test split. The learned gate achieved mean macro-F1 0.7986 versus 0.7965 for concatenation, without established statistical superiority. Public-review report and aggregate results are available on GitHub. Video, hosted demo and LMS submission are not claimed complete.</p><div class="sections">
-        <article class="section-card"><h3>Problem statement</h3><p><strong>Humanitarian Image and Text Classification with Gated Fusion.</strong> Predict one of five humanitarian classes from a tweet and its attached image. Research question: under fixed frozen encoders and leakage-controlled splits, does learned gating improve macro-F1 over concatenation and unimodal baselines, and which modality interactions explain gains or failures?</p></article>
-        <article class="section-card wide"><h3>Dataset description and EDA</h3><p><strong>CrisisMMD v2.0, five-class humanitarian image-text classification.</strong> Locked primary <code>filtered_original</code>: <strong>7,938 pairs = 6,001 train / 986 dev / 951 test</strong>. This is an explicitly mirror-derived custom benchmark, not authenticated original archive equivalence. Records retain original split membership; the alternative repartition is backup only.</p>
+<body><div aria-hidden="true" class="reading-progress"><span></span></div><a class="skip-link" href="#problem">Skip to project details</a>
+<div class="shell">
+<header class="topbar"><a class="brand" href="../"><span class="mark">AI</span><span class="brand-text">HCMUT · GROUP GOAT</span></a><a class="back" href="../">← Main page</a></header>
+<main>
+<section class="hero"><div><p class="eyebrow">CO3133 · Deep Learning and Its Applications</p><h1>Assignment <span>03</span></h1><p class="subtitle">Ho Chi Minh City University of Technology — VNU-HCM<br/>Faculty of Computer Science and Engineering</p></div><div aria-hidden="true" class="number">03</div></section>
+<section aria-label="Assignment overview" class="overview">
+<article class="card"><p class="card-label">Group members</p><div class="member-list">
+<div class="member"><span class="avatar">HM</span><span><strong>Hoàng Trọng Huy Minh</strong><small>2452743 · A3 contribution: 0%</small></span></div>
+<div class="member"><span class="avatar">TT</span><span><strong>Võ Lê Thành Triệu</strong><small>2453297 · Team Leader · A3 contribution: 0%</small></span></div>
+<div class="member"><span class="avatar">NQ</span><span><strong>Nguyễn Huỳnh Nam Quốc</strong><small>2453089 · A3 contribution: 100%</small></span></div>
+</div></article>
+<article class="card"><p class="card-label">Instructor</p><p class="instructor">Lê Thành Sách</p><p class="course">Semester 261</p><a class="repo" href="https://github.com/volethanhtrieu/DL_Assignment-03" rel="noopener noreferrer" target="_blank"><span>GitHub repository</span><span>↗</span></a></article>
+</section>
+<section class="content"><div class="section-head"><div><p class="eyebrow">Assignment content</p><h2>Project details.</h2></div></div><p class="m1-status"><strong>M1 dataset locked; M2 development completed; M3 evaluation published.</strong> M3 evaluated five model configurations across three seeds on the custom filtered CrisisMMD test split. The learned gate achieved mean macro-F1 0.7986 versus 0.7965 for concatenation, without established statistical superiority. Public-review report and aggregate results are available on GitHub. Video, hosted demo and LMS submission are not claimed complete.</p><nav aria-label="Project section navigation" class="section-nav"><a href="#problem">Problem</a><a href="#data">Data &amp; EDA</a><a href="#split">Split &amp; Leakage</a><a href="#models">Models</a><a href="#training">Setup &amp; Training</a><a href="#results">Results</a><a href="#controlled">Controlled Experiments</a><a href="#errors">Error Analysis</a><a href="#conclusion">Conclusion</a><a href="#code">Code &amp; Checkpoints</a><a href="#video">Presentation Video</a><a href="#ai">AI Usage</a><a href="#demo">Live Demo</a></nav><div class="sections"><article aria-labelledby="problem-heading" class="section-card" id="problem"><h3 id="problem-heading"><span aria-hidden="true" class="section-number">01</span>Problem statement</h3><p><strong>Humanitarian Image and Text Classification with Gated Fusion.</strong> Predict one of five humanitarian classes from a tweet and its attached image. Research question: under fixed frozen encoders and leakage-controlled splits, does learned gating improve macro-F1 over concatenation and unimodal baselines, and which modality interactions explain gains or failures?</p><div class="kpi-grid"><div class="kpi"><span>Task</span><strong>Multimodal classification</strong></div><div class="kpi"><span>Classes</span><strong>5 humanitarian classes</strong></div><div class="kpi"><span>Metrics</span><strong>Macro-F1 + accuracy</strong></div><div class="kpi"><span>M3 runs</span><strong>5 models × 3 seeds</strong></div></div></article><article aria-labelledby="data-heading" class="section-card" id="data"><h3 id="data-heading"><span aria-hidden="true" class="section-number">02</span>Dataset description and EDA</h3><p><strong>CrisisMMD v2.0, five-class humanitarian image-text classification.</strong> Locked primary <code>filtered_original</code>: <strong>7,938 pairs = 6,001 train / 986 dev / 951 test</strong>. This is an explicitly mirror-derived custom benchmark, not authenticated original archive equivalence. Records retain original split membership; the alternative repartition is backup only.</p><div class="kpi-grid"><div class="kpi"><span>Retained pairs</span><strong>7,938 of 8,079</strong></div><div class="kpi"><span>Excluded pairs</span><strong>141</strong></div><div class="kpi"><span>Training pairs</span><strong>6,001</strong></div><div class="kpi"><span>Held-out test</span><strong>951 pairs</strong></div></div>
 <div class="m1-table-wrap"><table class="m1-table"><caption>Measured primary class counts from the locked remediation evidence.</caption><thead><tr><th>ID</th><th>Class</th><th>Train</th><th>Dev</th><th>Test</th><th>Total</th></tr></thead><tbody><tr><td>0</td><td>affected individuals</td><td>71</td><td>9</td><td>9</td><td>89</td></tr><tr><td>1</td><td>infrastructure and utility damage</td><td>601</td><td>80</td><td>81</td><td>762</td></tr><tr><td>2</td><td>rescue volunteering or donation effort</td><td>901</td><td>148</td><td>126</td><td>1175</td></tr><tr><td>3</td><td>other relevant information</td><td>1247</td><td>235</td><td>235</td><td>1717</td></tr><tr><td>4</td><td>not humanitarian</td><td>3181</td><td>514</td><td>500</td><td>4195</td></tr><tr><th colspan="2">Total</th><td>6001</td><td>986</td><td>951</td><td>7938</td></tr></tbody></table></div>
 <p>Of 8,079 audited source pairs, 141 are excluded: 7 unresolved source-annotation discrepancies, 9 confirmed missing-image placeholders and 125 lower-priority duplicate/leakage-related records. No silent relabelling. The original file-level missing/corrupt-image and empty-text rates were 0%; decodable placeholders were a separate content problem.</p>
-<figure class="m1-figure"><img src="assets/m1/remediation_counts.png" alt="Measured retention of 8079 source, 7938 primary and 8063 backup pairs, with primary test class counts 9, 81, 126, 235 and 500"><figcaption>Verified remediation figure, reused unchanged. Only filtered_original is primary; the backup count is shown for historical comparison.</figcaption></figure>
-<details><summary>Original source-pool input and event profiles</summary><figure class="m1-figure"><img loading="lazy" src="assets/m1/source_input_profiles.png" alt="Verified text-length and image-size profiles for the original 8079-pair pool"><figcaption>Pre-filter pool: 8,079 pairs, not the filtered set. Whitespace word median/p95 are 14/20 in all original splits; subtoken statistics have not been measured.</figcaption></figure><figure class="m1-figure"><img loading="lazy" src="assets/m1/source_event_distribution.png" alt="Verified original source-pool distribution across seven 2017 disasters"><figcaption>Original 8,079-pair event mix. Events overlap across splits; unseen-event generalization is not established.</figcaption></figure></details>
-<p>QCRI source records link images to their posted tweets. Components combine tweet IDs, exact/pixel image hashes, raw/normalized text hashes and reviewed duplicate/shared-asset edges, then retain test &gt; dev &gt; train members. Upstream license: CC BY-NC-SA 4.0; credit Alam, Ofli and Imran and the named mirror. <a href="https://github.com/volethanhtrieu/DL_Assignment-03/blob/main/docs/m1/DATASET.md">Exact versions, labels, provenance, split rules and EDA sources →</a></p></article>
-        <article class="section-card"><h3>Methodology</h3><p><strong>M2 implemented and run:</strong> frozen ResNet-18 image features (512 dimensions); frozen DistilBERT text features (768 dimensions); independently fitted image-only and text-only heads and a concatenation fusion head. Both projected representations use 128 dimensions. All three M2 models have real development results. M3 subsequently evaluated learned gated fusion and fixed-gate ablation alongside the three M2 baselines, using three seeds each.</p></article>
-        <article class="section-card"><h3>Experimental setup</h3><p><strong>Observed:</strong> 6,001 train / 986 dev / 951 sealed test pairs (custom filtered_original); three seeds 42/43/44 per M2 architecture; weighted cross-entropy, Adam (learning rate 0.001, weight decay 0.0001), dropout 0.2, batch size 64, early stopping on development macro-F1 with patience 5. Feature extraction ran on an NVIDIA Tesla T4 using pinned pretrained encoders. No test evaluation occurred during M2. M3 subsequently evaluated the selected configurations on the custom filtered held-out test split, which is not an untouched official benchmark.</p></article>
-        <article class="section-card"><h3>Results</h3><p><strong>M2 REAL development metrics</strong> — mean ± sample SD over three seeds, not held-out test performance.</p><div class="m1-table-wrap"><table class="m1-table"><caption>Development-only comparison: 986 pairs, five labels.</caption><thead><tr><th>Architecture</th><th>Macro-F1</th><th>Accuracy</th><th>Head parameters</th></tr></thead><tbody><tr><td>Image-only</td><td>0.5746 ± 0.0068</td><td>0.6930 ± 0.0077</td><td>66,309</td></tr><tr><td>Text-only</td><td>0.6811 ± 0.0016</td><td>0.7762 ± 0.0064</td><td>99,077</td></tr><tr><td><strong>Concatenation</strong></td><td><strong>0.8116 ± 0.0041</strong></td><td><strong>0.8540 ± 0.0044</strong></td><td>197,637</td></tr></tbody></table></div><p>See <a href="docs/m2/CO3133_Assignment%203_M2_Report.pdf">M2 scientific report (PDF)</a> for per-class F1, colored confusion matrix, compute accounting and limitations. <a href="results/m2_dev/DEV_RESULTS.md">Metric summary</a>. These numbers come from 9 saved real model runs and are not synthetic smoke outputs.</p></article>
-<article class="section-card wide">
-  <h3>M3 Final Test Evaluation</h3>
-  <p>Five configurations, three seeds (42, 43, 44), custom filtered_original protocol; 951 test pairs. Values are mean macro-F1 +/- sample standard deviation.</p>
-  <div class="m1-table-wrap">
-    <table class="m1-table">
-      <thead><tr><th>Model</th><th>Test macro-F1</th></tr></thead>
-      <tbody>
-        <tr><td>Image-only</td><td>0.6127 +/- 0.0122</td></tr>
-        <tr><td>Text-only</td><td>0.6666 +/- 0.0076</td></tr>
-        <tr><td>Concatenation</td><td>0.7965 +/- 0.0176</td></tr>
-        <tr><td>Fixed gate</td><td>0.7869 +/- 0.0145</td></tr>
-        <tr><td><strong>Learned gated fusion</strong></td><td><strong>0.7986 +/- 0.0027</strong></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p>Learned gating improves mean macro-F1 over concatenation by only 0.0021. All three paired group-bootstrap 95% intervals contain zero; statistical superiority is not established. The rarest class has nine test pairs.</p>
-  <div class="m1-links">
-    <a href="https://github.com/volethanhtrieu/DL_Assignment-03/blob/main/docs/m3/CO3133_A3_M3_Public_Review.pdf">M3 Public Review PDF</a>
-    <a href="https://github.com/volethanhtrieu/DL_Assignment-03/tree/main/results/m3">M3 Results</a>
-    <a href="https://github.com/volethanhtrieu/DL_Assignment-03/tree/main/m2m3/m3">M3 Source</a>
-    <a href="https://github.com/volethanhtrieu/DL_Assignment-03/tree/main/artifacts/m3/experiments/primary">M3 Checkpoints</a>
-    <a href="https://github.com/volethanhtrieu/DL_Assignment-03/blob/main/results/m3/test/per_seed_metrics.csv">Per-seed Test Metrics</a>
-    <a href="https://github.com/volethanhtrieu/DL_Assignment-03/blob/main/scripts/verify_m3_evidence.py">M3 Evidence Verifier</a>
-    <a href="https://github.com/volethanhtrieu/DL_Assignment-03/blob/main/docs/m3/SHA256SUMS.txt">SHA256 Manifest</a>
+<figure class="m1-figure"><img alt="Measured retention of 8079 source, 7938 primary and 8063 backup pairs, with primary test class counts 9, 81, 126, 235 and 500" src="assets/m1/remediation_counts.png"/><figcaption>Verified remediation figure, reused unchanged. Only filtered_original is primary; the backup count is shown for historical comparison.</figcaption></figure>
+<details><summary>Original source-pool input and event profiles</summary><figure class="m1-figure"><img alt="Verified text-length and image-size profiles for the original 8079-pair pool" loading="lazy" src="assets/m1/source_input_profiles.png"/><figcaption>Pre-filter pool: 8,079 pairs, not the filtered set. Whitespace word median/p95 are 14/20 in all original splits; subtoken statistics have not been measured.</figcaption></figure><figure class="m1-figure"><img alt="Verified original source-pool distribution across seven 2017 disasters" loading="lazy" src="assets/m1/source_event_distribution.png"/><figcaption>Original 8,079-pair event mix. Events overlap across splits; unseen-event generalization is not established.</figcaption></figure></details>
+</article><article aria-labelledby="split-heading" class="section-card" id="split"><h3 id="split-heading"><span aria-hidden="true" class="section-number">03</span>Data split and leakage prevention</h3><div class="kpi-grid"><div class="kpi"><span>Train</span><strong>6,001 pairs</strong></div><div class="kpi"><span>Development</span><strong>986 pairs</strong></div><div class="kpi"><span>Held-out test</span><strong>951 pairs</strong></div><div class="kpi"><span>Protocol</span><strong>filtered_original</strong></div></div><p>QCRI source records link images to their posted tweets. Components combine tweet IDs, exact/pixel image hashes, raw/normalized text hashes and reviewed duplicate/shared-asset edges, then retain test &gt; dev &gt; train members. Upstream license: CC BY-NC-SA 4.0; credit Alam, Ofli and Imran and the named mirror. <a href="https://github.com/volethanhtrieu/DL_Assignment-03/blob/main/docs/m1/DATASET.md">Exact versions, labels, provenance, split rules and EDA sources →</a></p><div class="callout"><strong>Split priority:</strong> test &gt; dev &gt; train. The alternative repartition is backup only; the primary protocol is the mirror-derived custom split, not an authenticated official benchmark.</div></article><article aria-labelledby="models-heading" class="section-card" id="models"><h3 id="models-heading"><span aria-hidden="true" class="section-number">04</span>Model architectures</h3><p><strong>M2 implemented and run:</strong> frozen ResNet-18 image features (512 dimensions); frozen DistilBERT text features (768 dimensions); independently fitted image-only and text-only heads and a concatenation fusion head. Both projected representations use 128 dimensions. All three M2 models have real development results. M3 subsequently evaluated learned gated fusion and fixed-gate ablation alongside the three M2 baselines, using three seeds each.</p><div aria-label="Model input and feature extraction" class="model-flow">
+<div class="model-branch"><span>Image input</span><strong>Frozen ResNet-18</strong><small>512-dimensional features</small></div>
+<div class="model-branch"><span>Text input</span><strong>Frozen DistilBERT</strong><small>768-dimensional features</small></div>
+<div class="model-fusion"><strong>128-dimensional projected representations</strong><span>Unimodal heads or concatenation / fixed-gate / learned-gate fusion</span><strong>5-class prediction</strong></div>
+</div>
+<div class="kpi-grid model-grid">
+<div class="kpi"><span>Unimodal baselines</span><strong>Image-only · Text-only</strong></div>
+<div class="kpi"><span>Fusion baseline</span><strong>Concatenation</strong></div>
+<div class="kpi"><span>Controlled ablation</span><strong>Fixed gate</strong></div>
+<div class="kpi"><span>Proposed fusion</span><strong>Learned gate</strong></div>
+</div></article><article aria-labelledby="training-heading" class="section-card" id="training"><h3 id="training-heading"><span aria-hidden="true" class="section-number">05</span>Experimental setup and training</h3><p><strong>Observed:</strong> 6,001 train / 986 dev / 951 sealed test pairs (custom filtered_original); three seeds 42/43/44 per M2 architecture; weighted cross-entropy, Adam (learning rate 0.001, weight decay 0.0001), dropout 0.2, batch size 64, early stopping on development macro-F1 with patience 5. Feature extraction ran on an NVIDIA Tesla T4 using pinned pretrained encoders. No test evaluation occurred during M2. M3 subsequently evaluated the selected configurations on the custom filtered held-out test split, which is not an untouched official benchmark.</p><div class="kpi-grid"><div class="kpi"><span>Optimizer</span><strong>Adam · LR 0.001</strong></div><div class="kpi"><span>Batch size</span><strong>64</strong></div><div class="kpi"><span>Dropout</span><strong>0.2</strong></div><div class="kpi"><span>Early stopping</span><strong>Patience 5</strong></div></div></article><article aria-labelledby="results-heading" class="section-card" id="results"><h3 id="results-heading"><span aria-hidden="true" class="section-number">06</span>Experimental results</h3><h4>M2 — Development results</h4><p><strong>M2 REAL development metrics</strong> — mean ± sample SD over three seeds, not held-out test performance.</p><div class="m1-table-wrap"><table class="m1-table"><caption>Development-only comparison: 986 pairs, five labels.</caption><thead><tr><th>Architecture</th><th>Macro-F1</th><th>Accuracy</th><th>Head parameters</th></tr></thead><tbody><tr><td>Image-only</td><td>0.5746 ± 0.0068</td><td>0.6930 ± 0.0077</td><td>66,309</td></tr><tr><td>Text-only</td><td>0.6811 ± 0.0016</td><td>0.7762 ± 0.0064</td><td>99,077</td></tr><tr><td><strong>Concatenation</strong></td><td><strong>0.8116 ± 0.0041</strong></td><td><strong>0.8540 ± 0.0044</strong></td><td>197,637</td></tr></tbody></table></div><p>See <a href="docs/m2/CO3133_Assignment%203_M2_Report.pdf">M2 scientific report (PDF)</a> for per-class F1, colored confusion matrix, compute accounting and limitations. <a href="results/m2_dev/DEV_RESULTS.md">Metric summary</a>. These numbers come from 9 saved real model runs and are not synthetic smoke outputs.</p><h4>M3 — Final held-out test evaluation</h4>
 
-  </div>
-</article>
-        <article class="section-card"><h3>Comparison and discussion</h3><p>Concatenation exceeds the stronger text-only baseline by <strong>0.1305 development macro-F1</strong> and image-only by 0.2370. This is evidence of useful joint features for this development split, but not a held-out generalization claim or statistical significance proof. The five-class dataset is imbalanced; the rare affected-individuals class has only nine development records.</p></article>
-        <article class="section-card"><h3>Error analysis</h3><p>The M2 report contains real per-class F1 values and a confusion matrix based on saved development predictions. Failure patterns and modality-complementarity counts are interpreted from the paired unimodal/fusion predictions; representative raw image-text qualitative review is still limited. M3 added qualitative case analysis, gate analysis and controlled fusion ablation. Original crisis-media galleries remain internal.</p></article>
-        <article class="section-card"><h3>Limitations and conclusion</h3><p>Original agreed-label archive access failed with HTTP 403 in the earlier audit; equivalence is unproved. The seven annotation differences remain unresolved and quarantined. The minority class has only <strong>9 dev / 9 test</strong> pairs. No universal semantic-duplicate clearance, unseen-disaster generalization or deployment reliability is established.</p></article>
-        <article class="section-card source"><h3>Link to source code</h3><a class="source-link" href="https://github.com/volethanhtrieu/DL_Assignment-03" target="_blank" rel="noopener noreferrer">Open GitHub repository →</a></article>
-        <article class="section-card"><h3>Checkpoint(s) or reproduction instructions</h3><p><strong>Nine trained M2 head checkpoints and their logs are published.</strong> The saved <code>best.pt</code> checkpoints require the pinned pretrained encoders and frozen feature recipe; they are not standalone end-to-end image-text models. <a href="https://github.com/volethanhtrieu/DL_Assignment-03/tree/main/artifacts/m2/experiments/primary">M2 checkpoints</a> · <a href="https://github.com/volethanhtrieu/DL_Assignment-03/blob/main/m2m3/README.md">Reproduction instructions</a> · <a href="https://github.com/volethanhtrieu/DL_Assignment-03/blob/main/scripts/verify_m2_evidence.py">Evidence verification code</a>. M3 held-out evaluation is complete. All 15 primary trained-head checkpoints are publicly accounted for: nine existing M2 checkpoints and six additional M3 gated/fixed-gate checkpoints. Full GPU reproduction still requires the original feature extraction setup and licensed source data.</p></article>
-        <article class="section-card"><h3>Report / slides</h3><div class="m1-links"><a href="docs/m2/CO3133_Assignment%203_M2_Report.pdf"><strong>M2 Report PDF</strong></a><a href="docs/m2/CO3133_Assignment%203_M2_Report.tex">M2 LaTeX source</a><a href="docs/m1/CO3133_Assignment%203_M1_Report.pdf"><strong>M1 report (PDF)</strong></a><a href="docs/m1/CO3133_Assignment%203_M1_Report.tex">M1 LaTeX source</a><a href="docs/m1/CO3133_A3_M1_GroupGoat_Dataset_Proposal.pdf">Original M1 proposal (PDF)</a><a href="https://github.com/volethanhtrieu/DL_Assignment-03/blob/main/docs/m2/M2_PUBLICATION_CHECKLIST.md">M2 evidence checklist</a></div><p>M2 is a graded experimental draft. The M3 public-review report is published: <a href="https://github.com/volethanhtrieu/DL_Assignment-03/blob/main/docs/m3/CO3133_A3_M3_Public_Review.pdf">M3 Report PDF</a>. Internal presentation assets are not publicly redistributed pending image-rights review.</p></article>
-        <article class="section-card"><h3>YouTube presentation video</h3><p><strong>No M3 presentation video URL has been verified on this page.</strong> Per the CO3133 final milestone requirements, the public/unlisted group video is a M3 deliverable. No fabricated video URL is supplied.</p></article>
-        <article class="section-card wide"><h3>Assignment-specific AI Usage Disclosure</h3><p>For M2, ChatGPT Work/Codex assisted methodology checks, script preparation, result analysis, LaTeX drafting and publication preparation. Real data extraction and 9 training runs were executed by the student on a Colab Tesla T4; recorded dev metrics were checked from saved model outputs. The underlying AI model/build is not independently verified; final student review and LMS submission remain student responsibilities. M3 AI assistance and measured results are documented in the updated disclosure and GitHub repository. Video, hosted demo and LMS submission remain unverified.</p><div class="m1-links"><a href="https://github.com/volethanhtrieu/DL_Assignment-03/blob/main/AI_USAGE.md">M1+M2+M3 AI disclosure</a><a href="https://github.com/volethanhtrieu/Deep-Learning-project-main-page/blob/main/AI%20Usage%20Disclosure/AI_usage_assignment_03.md">Landing AI disclosure</a></div></article>
-      </div></section>
-    </main>
-    <footer>Group Goat · Assignment 03 · CO3133</footer>
-  </div>
-</body>
+<p>Five configurations, three seeds (42, 43, 44), custom filtered_original protocol; 951 test pairs. Values are mean macro-F1 +/- sample standard deviation.</p>
+<div class="m1-table-wrap">
+<table class="m1-table">
+<thead><tr><th>Model</th><th>Test macro-F1</th></tr></thead>
+<tbody>
+<tr><td>Image-only</td><td>0.6127 +/- 0.0122</td></tr>
+<tr><td>Text-only</td><td>0.6666 +/- 0.0076</td></tr>
+<tr><td>Concatenation</td><td>0.7965 +/- 0.0176</td></tr>
+<tr><td>Fixed gate</td><td>0.7869 +/- 0.0145</td></tr>
+<tr><td><strong>Learned gated fusion</strong></td><td><strong>0.7986 +/- 0.0027</strong></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="m1-links">
+<a href="https://github.com/volethanhtrieu/DL_Assignment-03/blob/main/docs/m3/CO3133_A3_M3_Public_Review.pdf">M3 Public Review PDF</a>
+<a href="https://github.com/volethanhtrieu/DL_Assignment-03/tree/main/results/m3">M3 Results</a>
+<a href="https://github.com/volethanhtrieu/DL_Assignment-03/tree/main/m2m3/m3">M3 Source</a>
+<a href="https://github.com/volethanhtrieu/DL_Assignment-03/tree/main/artifacts/m3/experiments/primary">M3 Checkpoints</a>
+<a href="https://github.com/volethanhtrieu/DL_Assignment-03/blob/main/results/m3/test/per_seed_metrics.csv">Per-seed Test Metrics</a>
+<a href="https://github.com/volethanhtrieu/DL_Assignment-03/blob/main/scripts/verify_m3_evidence.py">M3 Evidence Verifier</a>
+<a href="https://github.com/volethanhtrieu/DL_Assignment-03/blob/main/docs/m3/SHA256SUMS.txt">SHA256 Manifest</a>
+</div>
+<div aria-label="M3 test macro-F1, mean across three seeds" class="metric-chart" role="group"><h4>Test macro-F1 comparison</h4><p class="small-note">Bars show the published means; sample SD is reported in the table above. Scale: 0 to 1.</p><div class="bar-row"><span>Image-only</span><div aria-hidden="true" class="bar-track"><div class="bar-fill" style="width:61.27%"></div></div><strong>0.6127</strong></div><div class="bar-row"><span>Text-only</span><div aria-hidden="true" class="bar-track"><div class="bar-fill" style="width:66.66%"></div></div><strong>0.6666</strong></div><div class="bar-row"><span>Concatenation</span><div aria-hidden="true" class="bar-track"><div class="bar-fill" style="width:79.65%"></div></div><strong>0.7965</strong></div><div class="bar-row"><span>Fixed gate</span><div aria-hidden="true" class="bar-track"><div class="bar-fill" style="width:78.69%"></div></div><strong>0.7869</strong></div><div class="bar-row"><span>Learned gated fusion</span><div aria-hidden="true" class="bar-track"><div class="bar-fill proposed" style="width:79.86%"></div></div><strong>0.7986</strong></div></div></article><article aria-labelledby="controlled-heading" class="section-card" id="controlled"><h3 id="controlled-heading"><span aria-hidden="true" class="section-number">07</span>Controlled experiments and ablation</h3><p>Concatenation exceeds the stronger text-only baseline by <strong>0.1305 development macro-F1</strong> and image-only by 0.2370. This is evidence of useful joint features for this development split, but not a held-out generalization claim or statistical significance proof. The five-class dataset is imbalanced; the rare affected-individuals class has only nine development records.</p><p>Learned gating improves mean macro-F1 over concatenation by only 0.0021. All three paired group-bootstrap 95% intervals contain zero; statistical superiority is not established. The rarest class has nine test pairs.</p><div class="kpi-grid"><div class="kpi"><span>M3 concat</span><strong>0.7965</strong></div><div class="kpi"><span>M3 fixed gate</span><strong>0.7869</strong></div><div class="kpi"><span>M3 learned gate</span><strong>0.7986</strong></div><div class="kpi"><span>Gate − concat</span><strong>+0.0021</strong></div></div><div class="callout"><strong>Interpretation:</strong> Learned gating has the highest observed mean, but the paired group-bootstrap intervals include zero. This does not establish statistical superiority.</div></article><article aria-labelledby="errors-heading" class="section-card" id="errors"><h3 id="errors-heading"><span aria-hidden="true" class="section-number">08</span>Error analysis</h3><p>The M2 report contains real per-class F1 values and a confusion matrix based on saved development predictions. Failure patterns and modality-complementarity counts are interpreted from the paired unimodal/fusion predictions; representative raw image-text qualitative review is still limited. M3 added qualitative case analysis, gate analysis and controlled fusion ablation. Original crisis-media galleries remain internal.</p></article><article aria-labelledby="conclusion-heading" class="section-card" id="conclusion"><h3 id="conclusion-heading"><span aria-hidden="true" class="section-number">09</span>Limitations and conclusion</h3><p>Original agreed-label archive access failed with HTTP 403 in the earlier audit; equivalence is unproved. The seven annotation differences remain unresolved and quarantined. The minority class has only <strong>9 dev / 9 test</strong> pairs. No universal semantic-duplicate clearance, unseen-disaster generalization or deployment reliability is established.</p></article><article aria-labelledby="code-heading" class="section-card" id="code"><h3 id="code-heading"><span aria-hidden="true" class="section-number">10</span>Code, checkpoints and reports</h3><a class="source-link" href="https://github.com/volethanhtrieu/DL_Assignment-03" rel="noopener noreferrer" target="_blank">Open GitHub repository →</a><p><strong>Nine trained M2 head checkpoints and their logs are published.</strong> The saved <code>best.pt</code> checkpoints require the pinned pretrained encoders and frozen feature recipe; they are not standalone end-to-end image-text models. <a href="https://github.com/volethanhtrieu/DL_Assignment-03/tree/main/artifacts/m2/experiments/primary">M2 checkpoints</a> · <a href="https://github.com/volethanhtrieu/DL_Assignment-03/blob/main/m2m3/README.md">Reproduction instructions</a> · <a href="https://github.com/volethanhtrieu/DL_Assignment-03/blob/main/scripts/verify_m2_evidence.py">Evidence verification code</a>. M3 held-out evaluation is complete. All 15 primary trained-head checkpoints are publicly accounted for: nine existing M2 checkpoints and six additional M3 gated/fixed-gate checkpoints. Full GPU reproduction still requires the original feature extraction setup and licensed source data.</p><h4>Evidence verification</h4><pre><code>python scripts/verify_m2_evidence.py
+python scripts/verify_m3_evidence.py</code></pre><h4>Reports and slides</h4><div class="m1-links"><a href="docs/m2/CO3133_Assignment%203_M2_Report.pdf"><strong>M2 Report PDF</strong></a><a href="docs/m2/CO3133_Assignment%203_M2_Report.tex">M2 LaTeX source</a><a href="docs/m1/CO3133_Assignment%203_M1_Report.pdf"><strong>M1 report (PDF)</strong></a><a href="docs/m1/CO3133_Assignment%203_M1_Report.tex">M1 LaTeX source</a><a href="docs/m1/CO3133_A3_M1_GroupGoat_Dataset_Proposal.pdf">Original M1 proposal (PDF)</a><a href="https://github.com/volethanhtrieu/DL_Assignment-03/blob/main/docs/m2/M2_PUBLICATION_CHECKLIST.md">M2 evidence checklist</a></div><p>M2 is a graded experimental draft. The M3 public-review report is published: <a href="https://github.com/volethanhtrieu/DL_Assignment-03/blob/main/docs/m3/CO3133_A3_M3_Public_Review.pdf">M3 Report PDF</a>. Internal presentation assets are not publicly redistributed pending image-rights review.</p></article><article aria-labelledby="video-heading" class="section-card" id="video"><h3 id="video-heading"><span aria-hidden="true" class="section-number">11</span>Presentation video</h3><p><strong>No M3 presentation video URL has been verified on this page.</strong> Per the CO3133 final milestone requirements, the public/unlisted group video is a M3 deliverable. No fabricated video URL is supplied.</p></article><article aria-labelledby="ai-heading" class="section-card" id="ai"><h3 id="ai-heading"><span aria-hidden="true" class="section-number">12</span>Assignment-specific AI Usage Disclosure</h3><p>For M2, ChatGPT Work/Codex assisted methodology checks, script preparation, result analysis, LaTeX drafting and publication preparation. Real data extraction and 9 training runs were executed by the student on a Colab Tesla T4; recorded dev metrics were checked from saved model outputs. The underlying AI model/build is not independently verified; final student review and LMS submission remain student responsibilities. M3 AI assistance and measured results are documented in the updated disclosure and GitHub repository. Video, hosted demo and LMS submission remain unverified.</p><div class="m1-links"><a href="https://github.com/volethanhtrieu/DL_Assignment-03/blob/main/AI_USAGE.md">M1+M2+M3 AI disclosure</a><a href="https://github.com/volethanhtrieu/Deep-Learning-project-main-page/blob/main/AI%20Usage%20Disclosure/AI_usage_assignment_03.md">Landing AI disclosure</a></div></article><article aria-labelledby="demo-heading" class="section-card" id="demo"><h3 id="demo-heading"><span aria-hidden="true" class="section-number">13</span>Live demo</h3><p><strong>Hosted demo: not verified.</strong> No public demo URL is supplied. Source code and trained-head checkpoints are available in the repository; public deployment is not claimed complete.</p><div class="m1-links"><a href="https://github.com/volethanhtrieu/DL_Assignment-03/tree/main/m2m3/m3">M3 implementation and reproduction files</a></div></article></div></section>
+</main>
+<footer>Group Goat · Assignment 03 · CO3133</footer>
+</div>
+<script>(() => {
+  const links = [...document.querySelectorAll('.section-nav a')];
+  const targets = links.map(link => document.getElementById(link.hash.slice(1)));
+  const progress = document.querySelector('.reading-progress span');
+  const nav = document.querySelector('.section-nav');
+  let pending = false;
+  function refresh() {
+    pending = false;
+    const full = document.documentElement.scrollHeight - innerHeight;
+    progress.style.width = `${full > 0 ? Math.min(100, Math.max(0, scrollY / full * 100)) : 0}%`;
+    const boundary = nav.getBoundingClientRect().bottom + 32;
+    let active = 0;
+    targets.forEach((target, i) => {
+      if (target.getBoundingClientRect().top <= boundary) active = i;
+    });
+    if (full > 0 && scrollY >= full - 3) active = targets.length - 1;
+    links.forEach((link,i) => {
+      if (i === active) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  function schedule() {
+    if (!pending) { pending = true; requestAnimationFrame(refresh); }
+  }
+  addEventListener('scroll', schedule, {passive:true});
+  addEventListener('resize', schedule);
+  refresh();
+})();</script></body>
 </html>
