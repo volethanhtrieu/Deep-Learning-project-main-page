@@ -1,6 +1,6 @@
 # Assignment 3 AI Usage Disclosure
 
-**Current status (19 November 2026):** M3 evaluation and public
+**Current status (1 December 2026):** M3 evaluation and public
 repository publication are complete. Statements in the M1 and M2
 sections below describe their historical milestone states.
 The M3 supplement records the later work.
@@ -67,7 +67,7 @@ This section adds *executed* M2 work to the historical M1 disclosure above. It d
 | Representative requests | Verify model metrics and bootstrap intervals, compare learned gating with concatenation, audit source portability, check checkpoint inference and prepare publication files. These are prompt summaries, not verbatim transcripts. |
 | Student verification | Real saved results were checked against aggregate JSON and CSV files. Dataset-lock check, seven experiment unit tests and local checkpoint/demo validation passed. |
 | Publication evidence | Assignment 3 repository commit 26444f5 was pushed to main on 19 November 2026. |
-| Remaining limitations | Independent GPU replication is not established. Original crisis image galleries and internal presentation assets are not published. Video, hosted Gradio deployment and LMS submission are not claimed. |
+| Remaining limitations | Independent GPU replication is not established. Original crisis image galleries and internal presentation assets are not published. The M3 presentation video is published at https://youtu.be/C8MewWBrFtY and linked from the landing page. Hosted Gradio deployment and LMS submission are not claimed. |
 
 The test protocol is a custom filtered CrisisMMD benchmark, not the
 untouched official archive. Test macro-F1 results are 0.6127 (image),
